@@ -70,7 +70,7 @@ Una cosa a tener en cuenta: cuando pongamos `$username` en el nombre sustituimos
 
    - Crea una regla de seguridad llamada Permitir SSH abriendo el puerto 22 a cualquier origen
 
-   - Rol de IAM: LabInstanceProfile (Contiene dentro LabRole)
+   - Rol de IAM: `LabInstanceProfile` (Contiene dentro `LabRole`)
 
    - Resto de campos por defecto
 
