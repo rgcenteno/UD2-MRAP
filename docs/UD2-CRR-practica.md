@@ -26,7 +26,15 @@ Una cosa a tener en cuenta: cuando pongamos `$username` en el nombre sustituimos
    - Asignación automática de IP pública: Habilitar
    - Crea una regla de seguridad llamada Permitir SSH abriendo el puerto 22 a cualquier origen
    - Resto de campos por defecto
-   - Rol de IAM: LabRole
+   - Rol de IAM: `LabInstanceProfile` (contiene dentro a `LabRole`)
+
+!!! info
+
+    `LabInstanceProfile` es el «contenedor» que lleva dentro a `LabRole`, para poder asignárselo a una instancia EC2.
+    
+    - `LabRole` es el rol IAM con los permisos. En el Learner Lab ya viene creado y no puedes crear otros.
+    - `LabInstanceProfile` es un instance profile: un objeto IAM que envuelve un rol (solo uno) para que EC2 pueda usarlo. EC2 no acepta un rol directamente. Necesita un instance profile. 
+    - Cuando la instancia arranca con ese perfil, asume `LabRole`. Las aplicaciones de dentro (CLI, SDK) reciben credenciales temporales de LabRole a través del servicio de metadatos (IMDS), sin que tengas que configurar claves.
 
 > LabRole es una política de identidad que ya tiene permisos sobre S3. Lo recomendable es usar políticas de identidad cuando sean accesos desde la misma cuenta y políticas de recursos si necesitamos habilitar un permiso para un rol o usuario externo. 
 >
@@ -62,7 +70,7 @@ Una cosa a tener en cuenta: cuando pongamos `$username` en el nombre sustituimos
 
    - Crea una regla de seguridad llamada Permitir SSH abriendo el puerto 22 a cualquier origen
 
-   - Rol de IAM: LabRole
+   - Rol de IAM: LabInstanceProfile (Contiene dentro LabRole)
 
    - Resto de campos por defecto
 
